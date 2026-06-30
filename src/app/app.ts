@@ -1,12 +1,17 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { ToastContainerComponent, ButtonComponent } from './shared/ui';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  imports: [RouterOutlet, ToastContainerComponent, ButtonComponent],
   styleUrl: './app.css',
+  templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('gabriel-devsu-banco');
+  readonly router = inject(Router);
+
+  goToProductsPage() {
+    this.router.navigate(['/products']);
+  }
 }

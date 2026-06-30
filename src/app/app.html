@@ -1,1 +1,11 @@
-<p>Hello world from {{ title() }}</p>
+<app-toast-container />
+
+<main id="container">
+  <section class="app-header">
+    <img src="/images/bank-logo.svg" alt="" aria-hidden="true" class="app-logo" />
+    <h1 class="app-name">Banco</h1>
+  </section>
+
+  <ui-button variant="secondary" (clicked)="goToProductsPage()"> Ver Productos </ui-button>
+  <router-outlet />
+</main>

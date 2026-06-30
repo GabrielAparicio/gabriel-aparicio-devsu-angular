@@ -1,0 +1,22 @@
+#container {
+    padding: 1rem;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+ }
+
+.app-name {
+    color: var(--color-primary);
+    text-transform: uppercase;
+    font-weight: bolder;
+}
+
+.app-logo {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex-shrink: 0;
+}
