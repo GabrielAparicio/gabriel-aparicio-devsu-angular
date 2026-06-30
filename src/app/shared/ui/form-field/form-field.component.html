@@ -1,0 +1,24 @@
+<!--
+  This component wraps a projected form control. The associated control is provided via content projection.
+-->
+
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+<div class="field">
+  <label>
+    {{ label() }}
+  </label>
+
+  <ng-content />
+
+  @if (errors().length) {
+    <ul class="error-list">
+      @for (error of errors(); track $index) {
+        <li>
+          <small>
+            {{ error }}
+          </small>
+        </li>
+      }
+    </ul>
+  }
+</div>

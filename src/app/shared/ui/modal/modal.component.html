@@ -1,0 +1,15 @@
+<!--
+  The dialog container handles click propagation only and is not an interactive element.
+-->
+
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+@if (open()) {
+  <div class="backdrop" (click)="closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="content">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+}

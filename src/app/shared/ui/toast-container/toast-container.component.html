@@ -1,0 +1,5 @@
+<section class="toast-container" aria-label="Notifications">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <app-toast [toast]="toast" (dismissed)="removeToast(toast.id)" />
+  }
+</section>

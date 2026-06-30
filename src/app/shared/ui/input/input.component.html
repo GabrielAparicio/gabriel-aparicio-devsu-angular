@@ -1,0 +1,8 @@
+<input
+  [value]="value()"
+  [placeholder]="placeholder()"
+  [disabled]="disabled()"
+  [type]="type()"
+  (input)="onInput($event)"
+  [class.invalid-input]="isInvalid()"
+/>

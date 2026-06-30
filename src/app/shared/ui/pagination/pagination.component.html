@@ -1,0 +1,29 @@
+<div class="pagination">
+  <div class="left">
+    {{ totalItems() }}
+    Resultados
+  </div>
+
+  <div class="right">
+    <button (click)="previous()">←</button>
+
+    <span>
+      {{ page() }}
+      /
+      {{ totalPages() }}
+    </span>
+
+    <button (click)="next()">→</button>
+
+    <ui-select
+      [value]="pageSize().toString()"
+      [options]="[
+        { label: '5', value: '5' },
+        { label: '10', value: '10' },
+        { label: '20', value: '20' },
+      ]"
+      (valueChange)="pageSizeChange.emit(+$event)"
+    >
+    </ui-select>
+  </div>
+</div>

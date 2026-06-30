@@ -1,0 +1,17 @@
+:host {
+  pointer-events: none;
+}
+
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1000;
+}
+
+app-toast {
+  pointer-events: auto;
+}

@@ -1,0 +1,24 @@
+:host {
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+small {
+  color: var(--color-error);
+}
+
+.error-list {
+  margin-top: 0;
+  list-style: none;
+  padding: 0;
+}

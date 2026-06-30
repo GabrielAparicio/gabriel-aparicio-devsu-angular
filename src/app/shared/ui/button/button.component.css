@@ -1,0 +1,35 @@
+button {
+  min-width: 120px;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  padding: 1rem;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.secondary {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.ghost {
+  background: white;
+  border: 1px solid var(--color-border);
+}
+
+.danger {
+  background: var(--color-error);
+  color: white;
+}
