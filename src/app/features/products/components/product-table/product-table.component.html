@@ -1,0 +1,59 @@
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre</th>
+        <th>Descripcion</th>
+        <th>Fecha de liberacion</th>
+        <th>Fecha de revision</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of products(); track product.id) {
+        <tr>
+          <td>
+            <img src="/images/placeholder-image.jpg" [alt]="product.name" />
+          </td>
+
+          <td>
+            {{ product.name }}
+          </td>
+
+          <td>
+            {{ product.description }}
+          </td>
+
+          <td>
+            {{ product.dateRelease }}
+          </td>
+
+          <td>
+            {{ product.dateRevision }}
+          </td>
+
+          <td>
+            <app-product-row-menu
+              (editItem)="onEditHandler(product.id)"
+              (deleteItem)="onDeleteHandler(product.id)"
+            />
+          </td>
+        </tr>
+
+        <ui-modal [open]="product.id === selectedProductId()" (closed)="closeModalHandler()">
+          <section class="delete-modal">
+            <h3>¿Estas seguro de eliminar el producto {{ product.name }}?</h3>
+            <section class="action-buttons">
+              <ui-button variant="ghost" (clicked)="closeModalHandler()"> Cancelar </ui-button>
+              <ui-button variant="secondary" (clicked)="confirmDeleteHandler()">
+                Confirmar
+              </ui-button>
+            </section>
+          </section>
+        </ui-modal>
+      }
+    </tbody>
+  </table>
+</div>

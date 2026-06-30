@@ -1,0 +1,84 @@
+<h2 class="form-name">Formulario de registro</h2>
+
+<section class="form-container">
+  <form [formRoot]="productForm">
+    <section class="form-group">
+      <ui-form-field label="ID" [required]="true" [errors]="idErrors()">
+        <ui-input
+          [value]="productForm.id().value()"
+          [isInvalid]="idErrors().length > 0"
+          placeholder="ID del producto"
+          type="text"
+          [disabled]="isEditMode()"
+          (valueChange)="onIdChange($event)"
+        />
+      </ui-form-field>
+
+      <ui-form-field label="Nombre" [required]="true" [errors]="nameErrors()">
+        <ui-input
+          [value]="productForm.name().value()"
+          [isInvalid]="nameErrors().length > 0"
+          placeholder="Nombre del producto"
+          type="text"
+          (valueChange)="onNameChange($event)"
+        />
+      </ui-form-field>
+    </section>
+
+    <section class="form-group">
+      <ui-form-field label="Descripcion" [required]="true" [errors]="descriptionErrors()">
+        <ui-input
+          [value]="productForm.description().value()"
+          [isInvalid]="descriptionErrors().length > 0"
+          placeholder="Descripcion del producto"
+          type="text"
+          (valueChange)="onDescriptionChange($event)"
+        />
+      </ui-form-field>
+
+      <ui-form-field label="Logo" [required]="true" [errors]="logoErrors()">
+        <ui-input
+          [value]="productForm.logo().value()"
+          [isInvalid]="logoErrors().length > 0"
+          placeholder="Logo del producto"
+          type="text"
+          (valueChange)="onLogoChange($event)"
+        />
+      </ui-form-field>
+    </section>
+
+    <section class="form-group">
+      <ui-form-field label="Fecha de Liberacion" [required]="true" [errors]="dateReleaseErrors()">
+        <ui-input
+          [value]="productForm.date_release().value()"
+          [isInvalid]="dateReleaseErrors().length > 0"
+          placeholder="Enter date of release"
+          type="date"
+          (valueChange)="onDateReleaseChange($event)"
+        />
+      </ui-form-field>
+
+      <ui-form-field label="Fecha de Revisio" [required]="true" [errors]="dateRevisionErrors()">
+        <ui-input
+          [value]="productForm.date_revision().value()"
+          [isInvalid]="dateRevisionErrors().length > 0"
+          placeholder="Enter date of revision"
+          [disabled]="true"
+          type="date"
+          (valueChange)="onDateRevisionChange($event)"
+        />
+      </ui-form-field>
+    </section>
+
+    <section class="action-buttons-group">
+      <ui-button variant="ghost" (clicked)="resetForm()"> Reiniciar </ui-button>
+      <ui-button variant="secondary" type="submit"> Enviar </ui-button>
+    </section>
+
+    @if (submitError()) {
+      <p class="error-message">
+        {{ submitError() }}
+      </p>
+    }
+  </form>
+</section>

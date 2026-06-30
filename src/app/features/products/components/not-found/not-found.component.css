@@ -1,0 +1,9 @@
+.not-found-image {
+  width: clamp(8rem, 25vw, 18rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.not-found-message {
+  text-align: center;
+}

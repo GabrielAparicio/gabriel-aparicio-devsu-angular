@@ -1,0 +1,39 @@
+<section class="container">
+  <section class="toolbar">
+    <section class="toolbar__search-bar">
+      <app-product-search />
+    </section>
+
+    <section class="toolbar__actions">
+      <ui-button variant="secondary" (clicked)="goToCreateProductPage()"> Agregar </ui-button>
+    </section>
+  </section>
+
+  <section class="content">
+    @if (error()) {
+      <p class="error-state">
+        {{ error()?.message }}
+      </p>
+    } @else if (isLoading()) {
+      <section class="skeleton-container">
+        <app-product-table-skeleton />
+      </section>
+    } @else {
+      @if (totalProducts() > 0) {
+        <app-product-table [products]="products()" />
+
+        <ui-pagination
+          [page]="currentPage()"
+          [pageSize]="pageSize()"
+          [totalItems]="totalProducts()"
+          (pageChange)="setCurrentPage($event)"
+          (pageSizeChange)="setPageSize($event)"
+        />
+      } @else {
+        <section class="empty-table-container">
+          <app-not-found message="No se encontraron productos" />
+        </section>
+      }
+    }
+  </section>
+</section>

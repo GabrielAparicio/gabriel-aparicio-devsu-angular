@@ -1,0 +1,13 @@
+<section class="container">
+  @if (error()) {
+    <app-not-found message="No se encontro el producto" />
+  } @else if (isLoading()) {
+    <div class="skeleton-container">
+      @for (row of [1, 2, 3, 4, 5, 6]; track row) {
+        <ui-skeleton width="720px" height="16px"> </ui-skeleton>
+      }
+    </div>
+  } @else {
+    <app-product-form [product]="product()" />
+  }
+</section>

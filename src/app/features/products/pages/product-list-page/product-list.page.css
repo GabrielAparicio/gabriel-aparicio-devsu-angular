@@ -1,0 +1,49 @@
+.container {
+  display: flex;  
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.skeleton-container {
+  display: flex;
+  justify-content: center;
+}
+
+.empty-table-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.toolbar__search-bar {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.toolbar__actions {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.error-state {
+  padding: 48px;
+  text-align: center;
+  color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+  }
+}
